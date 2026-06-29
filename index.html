@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto Agrinho - Mitos da Lua</title>
+    <style>
+        /* Configuração do corpo da página */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        header {
+            background-color: #0b132b; /* Azul escuro espacial */
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2rem;
+            letter-spacing: 2px;
+        }
+
+        nav {
+            margin-top: 8px;
+        }
+
+        nav a {
+            color: #48cae4;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 20px;
+        }
+
+        main h2 {
+            font-size: 1.5rem;
+            color: #1c2541;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        /* Container que organiza os cartões em linha/coluna */
+        .container-cartoes {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        /* Configuração do tamanho do cartão */
+        .cartao {
+            background-color: transparent;
+            width: 320px;
+            height: 440px;
+            perspective: 1000px; /* Cria o efeito 3D */
+        }
+
+        /* Container que vai girar */
+        .cartao-interno {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        /* O efeito de girar ao passar o mouse */
+        .cartao:hover .cartao-interno {
+            transform: rotateY(180deg);
+        }
+
+        /* Posicionamento da frente e do verso */
+        .cartao-frente, .cartao-verso {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden; /* Esconde o lado inverso */
+            backface-visibility: hidden;
+            border: 1px solid #dee2e6;
+            border-radius: 15px;
+            padding: 20px;
+            box-sizing: border-box;
+            background-color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+        }
+
+        /* Estilização das imagens */
+        .cartao-imagem {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        /* Configuração específica do verso (já começa virado) */
+        .cartao-verso {
+            background-color: #f8f9fa;
+            transform: rotateY(180deg);
+        }
+
+        /* Texto interno dos cartões */
+        .cartao p {
+            margin: 10px 0 0 0;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #495057;
+        }
+
+        .cartao-frente p {
+            font-weight: 600;
+            color: #212529;
+        }
+
+        /* Selo de destaque para o verso */
+        .selo-mito {
+            background-color: #dc3545;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: #0b132b;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            margin: 0;
+            color: #ffffff;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>MITO vs VERDADE</h1>
+        <nav>
+            <a href="#">Desvendando os Segredos da Lua</a>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Passe o mouse (ou toque) nos cartões para revelar a verdade científica!</h2> 
+        
+        <section class="container-cartoes"> 
+            
+            <article class="cartao"> 
+                <div class="cartao-interno"> 
+                    <div class="cartao-frente"> 
+                        <img src="https://images.unsplash.com/photo-1532693322450-2cb5c511067d?q=80&w=400&auto=format&fit=crop" alt="Lua cheia no céu escuro" class="cartao-imagem"> 
+                        <p>Existe um "lado escuro" da Lua que nunca recebe luz solar e vive mergulhado em uma escuridão eterna e misteriosa.</p> 
+                    </div> 
+                    <div class="cartao-verso"> 
+                        <span class="selo-mito">É Mito!</span>
+                        <img src="https://images.unsplash.com/photo-1522030299830-16b8d3d049fe?q=80&w=400&auto=format&fit=crop" alt="Espaço sideral" class="cartao-imagem"> 
+                        <p>A Lua tem apenas um lado "oculto" que não vemos da Terra por causa da rotação sincronizada, mas ele recebe tanta luz do Sol quanto o lado que enxergamos!</p> 
+                    </div> 
+                </div> 
+            </article> 
+
+            <article class="cartao"> 
+                <div class="cartao-interno"> 
+                    <div class="cartao-frente"> 
+                        <img src="https://images.unsplash.com/photo-1509114397022-ed747cca3f65?q=80&w=400&auto=format&fit=crop" alt="Lua cheia brilhando" class="cartao-imagem"> 
+                        <p>A Lua Cheia mexe com o comportamento das pessoas, aumentando as brigas, crimes e as visitas aos hospitais!</p> 
+                    </div> 
+                    <div class="cartao-verso"> 
+                        <span class="selo-mito">É Mito!</span>
+                        <img src="https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?q=80&w=400&auto=format&fit=crop" alt="Cientista olhando telescópio" class="cartao-imagem"> 
+                        <p>Inúmeros estudos já provaram que estatísticas de crimes e hospitais não mudam na Lua Cheia. Isso é apenas um viés psicológico da nossa mente!</p> 
+                    </div> 
+                </div> 
+            </article> 
+
+            <article class="cartao"> 
+                <div class="cartao-interno"> 
+                    <div class="cartao-frente"> 
+                        <img src="https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=400&auto=format&fit=crop" alt="Lua crescente fina" class="cartao-imagem"> 
+                        <p>Cortar o seu cabelo durante a fase da Lua Crescente faz com que os fios cresçam muito mais rápido e fortes.</p> 
+                    </div> 
+                    <div class="cartao-verso"> 
+                        <span class="selo-mito">É Mito!</span>
+                        <img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?q=80&w=400&auto=format&fit=crop" alt="Cabelo bonito" class="cartao-imagem"> 
+                        <p>Os fios crescem a partir da raiz sob a pele. A gravidade da Lua é forte para mover os oceanos inteiros (marés), mas fraca demais para afetar seu corpo ou cabelo!</p> 
+                    </div> 
+                </div> 
+            </article> 
+
+        </section> 
+    </main> 
+
+    <footer> 
+        <p>Projeto Agrinho — Feito por Beatriz</p> 
+    </footer> 
+</body>
+</html>
